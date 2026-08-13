@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UDUMA ISAAC VICTOR | Personal Portfolio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #17202a;
+      background: #f7faf8;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,.95);
+      border-bottom: 1px solid #e5e7eb;
+      padding: 14px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-weight: 800; font-size: 1.2rem; }
+    nav a { color: #17202a; text-decoration: none; margin-left: 18px; font-weight: 600; }
+    .hero {
+      min-height: 78vh;
+      display: grid;
+      place-items: center;
+      padding: 70px 7%;
+      background: linear-gradient(135deg, #e9f7ef, #ffffff);
+    }
+    .hero-content { max-width: 850px; text-align: center; }
+
+    .tag { color: #16834b; font-weight: 700; margin-bottom: 12px; }
+    h1 { font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1.05; margin-bottom: 20px; }
+    .hero p { font-size: 1.15rem; max-width: 650px; margin: 0 auto 28px; color: #52606d; }
+    .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 20px; border-radius: 10px;
+      text-decoration: none; font-weight: 700;
+    }
+    .primary { background: #16834b; color: white; }
+    .secondary { border: 1px solid #16834b; color: #16834b; background: white; }
+    section { padding: 75px 7%; max-width: 1100px; margin: auto; }
+    .section-title { font-size: 2rem; margin-bottom: 14px; }
+    .section-intro { color: #667085; margin-bottom: 30px; }
+    .about-grid, .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .card {
+      background: white; padding: 25px; border-radius: 16px;
+      border: 1px solid #e6e9ec; box-shadow: 0 8px 25px rgba(0,0,0,.04);
+    }
+    .card h3 { margin-bottom: 9px; }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill {
+      padding: 9px 13px; border-radius: 999px;
+      background: #e9f7ef; color: #146c40; font-weight: 700;
+    }
+    .timeline { border-left: 3px solid #16834b; padding-left: 20px; }
+    .timeline-item { margin-bottom: 25px; }
+    .timeline-item strong { color: #16834b; }
+    .contact {
+      background: #17202a; color: white; max-width: none;
+      text-align: center;
+    }
+    .contact p { color: #d0d5dd; margin: 10px auto 25px; max-width: 600px; }
+    footer { text-align: center; padding: 25px; background: #111820; color: #aab3bd; }
+
+    .dark-toggle {
+      border: 0; cursor: pointer; padding: 9px 12px; border-radius: 9px;
+      background: #17202a; color: white; font-weight: 800; margin-left: 14px; border: 2px solid #16834b;
+    }
+    body.dark {
+      background: #10161c;
+      color: #edf2f7;
+    }
+    body.dark nav, body.dark .card {
+      background: #18212a;
+      border-color: #2d3742;
+    }
+    body.dark nav a, body.dark .section-intro { color: #d7dee6; }
+    body.dark .hero { background: linear-gradient(135deg, #12251b, #10161c); }
+    body.dark .hero p, body.dark .card p { color: #c4cdd6; }
+    body.dark .secondary { background: #18212a; }
+    body.dark .skill { background: #173d2a; color: #b9f0ce; }
+    #backToTop {
+      position: fixed; right: 22px; bottom: 22px; z-index: 20;
+      display: none; border: 0; cursor: pointer;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: #16834b; color: white; font-size: 20px; font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0,0,0,.2);
+    }
+    @media (max-width: 700px) {
+      .dark-toggle { margin-left: 0; margin-top: 8px; }
+    }
+    @media (max-width: 700px) {
+      nav { align-items: flex-start; }
+      nav div:last-child { display: none; }
+      .about-grid, .cards { grid-template-columns: 1fr; }
+      section { padding: 55px 6%; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">UDUMA ISAAC VICTOR</div>
+    <div>
+      <a href="#profile">Profile</a>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#goals">Goals</a>
+      <a href="#contact">Contact</a><button class="dark-toggle" id="darkToggle" type="button" style="display:inline-block;background:#17202a;color:#fff;border:2px solid #16834b;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer;margin-left:14px;">🌙 DARK MODE</button>
+    </div>
+  </nav>
+  <div style="text-align:center;padding:12px;background:#f1f5f3;">
+    <button id="mobileDarkMode" type="button"
+      style="background:#17202a;color:#fff;border:2px solid #16834b;padding:10px 18px;
+      border-radius:10px;font-weight:800;cursor:pointer;">🌙 DARK MODE</button>
+  </div>
+
+  <header class="hero">
+    <div class="hero-content">
+      <div class="tag">WELCOME TO MY PORTFOLIO</div>
+      <h1>Hi, I'm <span style="color:#16834b">Isaac Victor</span>.</h1>
+      <p>
+        A student, lifelong learner, and future professional with a passion
+        for pharmacy, technology, and agriculture.
+      </p>
+      <div class="buttons">
+        <a class="btn primary" href="#about">Discover More</a>
+        <a class="btn secondary" href="#contact">Contact Me</a>
+      </div>
+    </div>
+  </header>
+
+
+  <section id="profile">
+    <h2 class="section-title">Profile</h2>
+    <div class="card" style="text-align:center;">
+      <h3 style="font-size:1.6rem;">UDUMA ISAAC VICTOR</h3>
+    </div>
+  </section>
+  <section id="help" style="text-align:center;padding-top:35px;padding-bottom:35px;">
+    <button id="helpButton" type="button" style="background:#16834b;color:white;border:0;border-radius:10px;padding:15px 24px;font-weight:800;font-size:1rem;cursor:pointer;">
+      HOW CAN WE BE OF HELP?
+    </button>
+    <div id="dmBox" class="card" style="display:none;max-width:650px;margin:22px auto 0;text-align:left;">
+      <h3 style="margin-bottom:10px;">Send me a DM</h3>
+      <textarea id="dmMessage" rows="6" placeholder="Type your message here..." style="width:100%;padding:13px;border:1px solid #d0d5dd;border-radius:10px;resize:vertical;font:inherit;"></textarea>
+      <button id="sendDm" type="button" style="margin-top:12px;background:#16834b;color:white;border:0;border-radius:10px;padding:12px 20px;font-weight:800;cursor:pointer;">
+        Send via WhatsApp
+      </button>
+    </div>
+  </section>
+
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+    <p class="section-intro">A little about who I am and what drives me.</p>
+    <div class="about-grid">
+      <div class="card">
+        <h3>Who I Am</h3>
+        <p>
+          I'm a student focused on building knowledge, developing useful skills,
+          and preparing for an exciting future.
+        </p>
+      </div>
+      <div class="card">
+        <h3>What I Love</h3>
+        <p>
+          I'm interested in healthcare, learning, technology, and agriculture.
+          I especially enjoy the idea of building something of my own.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2 class="section-title">Education</h2>
+    <p class="section-intro">My learning journey so far.</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <strong>Current</strong>
+        <h3>200 Level Student Pharmacist</h3>
+        <p>Maduka University student currently studying Pharmacy at 200 level.</p>
+      </div>
+      <div class="timeline-item">
+        <strong>Next Chapter</strong>
+        <h3>Building My Professional Future</h3>
+        <p>Continuing to learn, gain experience, and work toward my long-term goals.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="section-title">Skills & Interests</h2>
+    <p class="section-intro">Things I'm learning and areas I'm passionate about.</p>
+    <div class="skills">
+      <span class="skill">Communication</span>
+      <span class="skill">Problem Solving</span>
+      <span class="skill">Research</span>
+      <span class="skill">Technology</span>
+      <span class="skill">Adaptability</span>
+      <span class="skill">Quick Learning</span>
+      <span class="skill">Pharmacy</span>
+      <span class="skill">Agriculture</span>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <p class="section-intro">A place to showcase things I build and accomplish.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Personal Portfolio</h3>
+        <p>This website — my first personal portfolio project.</p>
+      </div>
+      <div class="card">
+        <h3>Future Project</h3>
+        <p>Add your next school, technology, business, or agriculture project here.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="goals">
+    <h2 class="section-title">My Goals</h2>
+    <p class="section-intro">Where I hope to go in the future.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Healthcare</h3>
+        <p>Build a successful career in pharmacy and continue developing the knowledge and skills needed to make a positive impact.</p>
+      </div>
+      <div class="card">
+        <h3>Agriculture</h3>
+        <p>Eventually build a successful farm, including poultry and livestock, and grow it into a sustainable business.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 class="section-title">Let's Connect</h2>
+    <p>
+      I'm always interested in learning, developing my skills, meeting people, and exploring new opportunities.
+    </p>
+    <a class="btn primary" href="mailto:Udumachikwenu4190@gmail.com">Email Me</a><p style="margin-top:18px;">Phone: 07060615597<br>Email: Udumachikwenu4190@gmail.com</p>
+  </section>
+
+  <footer>
+    © 2026 UDUMA ISAAC VICTOR. Built with HTML & CSS.
+  </footer>
+
+<button id="backToTop" type="button" aria-label="Back to top">↑</button>
+
+  <script>
+    const darkToggle = document.getElementById("darkToggle");
+    const mobileDarkMode = document.getElementById("mobileDarkMode");
+
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      if (darkToggle) darkToggle.textContent = isDark ? "☀️ LIGHT MODE" : "🌙 DARK MODE";
+      if (mobileDarkMode) mobileDarkMode.textContent = isDark ? "☀️ LIGHT MODE" : "🌙 DARK MODE";
+    }
+
+    if (darkToggle) darkToggle.addEventListener("click", toggleDarkMode);
+    if (mobileDarkMode) mobileDarkMode.addEventListener("click", toggleDarkMode);
+
+    const backToTop = document.getElementById("backToTop");
+    const helpButton = document.getElementById("helpButton");
+    const dmBox = document.getElementById("dmBox");
+    const dmMessage = document.getElementById("dmMessage");
+    const sendDm = document.getElementById("sendDm");
+
+    if (helpButton && dmBox && dmMessage) {
+      helpButton.addEventListener("click", function () {
+        const isHidden = dmBox.style.display === "none" || dmBox.style.display === "";
+        dmBox.style.display = isHidden ? "block" : "none";
+        if (isHidden) dmMessage.focus();
+      });
+    }
+
+    if (sendDm && dmMessage) {
+      sendDm.addEventListener("click", function () {
+      const message = dmMessage.value.trim();
+      if (!message) {
+        alert("Please type a message first.");
+        dmMessage.focus();
+        return;
+      }
+      const whatsappNumber = "2347060615597";
+      const whatsappUrl = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
+        window.location.href = whatsappUrl;
+      });
+    }
+
+    window.addEventListener("scroll", () => {
+      backToTop.style.display = window.scrollY > 300 ? "block" : "none";
+    });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
